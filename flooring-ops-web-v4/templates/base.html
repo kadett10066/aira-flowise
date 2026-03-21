@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'Flooring Ops v4' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Flooring Ops v4</h1>
+        <p>Диспетчерская web-система для замеров, доставок и монтажей</p>
+      </div>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Дашборд</a>
+        <a href="{{ url_for('board') }}">Kanban</a>
+        <a href="{{ url_for('calendar') }}">Календарь</a>
+        <a href="{{ url_for('new_operation') }}">Новая запись</a>
+        <a href="{{ url_for('export_csv') }}">CSV</a>
+        <a href="{{ url_for('export_xlsx') }}">XLSX</a>
+      </nav>
+    </header>
+    {% block content %}{% endblock %}
+    <footer class="footer-note">Flooring Ops v4 · локальная система на Flask + SQLite</footer>
+  </div>
+</body>
+</html>
